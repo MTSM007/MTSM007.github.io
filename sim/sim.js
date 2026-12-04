@@ -580,6 +580,7 @@
     return capLoading.then(function () { return window.grecaptcha.execute(key, { action: 'submit' }); });
   }
   function notifyBox() {
+    return null;  // 12-04 PAUSED: no new update sign-ups
     if (root.getAttribute('data-notify') !== 'on') return null;
     var box = h('section', { 'class': 'sim-notify', 'aria-labelledby': 'sim-nf-h' }, [
       h('h3', { id: 'sim-nf-h', text: 'Want to hear what’s new?' })]);
@@ -1095,11 +1096,7 @@
         h('div', { 'class': 'sim-sublinks' }, [
           shareBox(good, QS.log.length, fit, true),
           h('a', { 'class': 'sim-sublink', href: '/resources/recruitment-kickoff-kit/', text: 'Get the free intake question template' })]),
-        notifyBox(),
-        h('section', { 'class': 'sim-hmcta', 'aria-label': 'Hiring for a real role' }, [
-          h('h3', { text: 'Hiring for a real role?' }),
-          h('p', { text: 'These are the questions I ask before every search. I can run this kickoff with you for your role.' }),
-          h('a', { 'class': 'btn btn-primary', href: '/start-hiring/', text: 'Start hiring' })])
+        // 12-04 PAUSED: updates sign-up and 'Hiring for a real role?' box removed (restore from _backups/pre-pause-2026-12-04/sim.js)
       ], 'Result');
     }
     function showDetails() {
